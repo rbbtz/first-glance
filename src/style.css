@@ -19,8 +19,8 @@
   line-gap-override: 0%;
 }
 :root {
-  --red: #ff3b30;
-  --green: #00b26b;
+  --red: #f48067;
+  --green: #a5c8d1;
   --pad: clamp(20px, 3vw, 48px);
 }
 * {
@@ -29,7 +29,7 @@
 body {
   margin: 0;
   background: #fff;
-  color: #000;
+  color: #253122;
   font:
     450 17px / 1.5 "Rethink Sans Variable",
     "Rethink Backup",
@@ -65,7 +65,7 @@ button {
   cursor: pointer;
 }
 :focus-visible {
-  outline: 3px solid #000;
+  outline: 3px solid #253122;
   outline-offset: 3px;
 }
 
@@ -123,7 +123,7 @@ header p {
 .file {
   display: block;
   position: relative;
-  background: #000;
+  background: #253122;
   color: #fff;
   font-weight: 700;
   padding: 15px 18px;
@@ -137,10 +137,10 @@ header p {
   cursor: pointer;
 }
 .file:hover {
-  background: #333;
+  background: #55604f;
 }
 .file:focus-within {
-  outline: 3px solid #000;
+  outline: 3px solid #253122;
   outline-offset: 3px;
 }
 .pick > p {
@@ -166,10 +166,10 @@ header p {
   object-position: top;
 }
 .samples button:hover {
-  background: #ececec;
+  background: #edefe8;
 }
 .samples button[aria-pressed="true"] {
-  background: #000;
+  background: #253122;
   color: #fff;
 }
 .pick .status {
@@ -198,10 +198,10 @@ legend {
 .bar button {
   padding: 11px 16px;
   font-weight: 700;
-  background: #ececec;
+  background: #edefe8;
 }
 .bar button:hover:not([aria-pressed="true"]) {
-  background: #d4d4d4;
+  background: #c9cfc4;
 }
 .bar .one[aria-pressed="true"] {
   background: var(--red);
@@ -210,12 +210,12 @@ legend {
   background: var(--green);
 }
 .modes button[aria-pressed="true"] {
-  background: #000;
+  background: #253122;
   color: #fff;
 }
 .mat {
   margin-top: 14px;
-  background: #ececec;
+  background: #edefe8;
   padding: clamp(14px, 2vw, 28px);
   display: grid;
   place-items: center;
@@ -236,7 +236,7 @@ legend {
 .box {
   position: absolute;
   box-shadow:
-    inset 0 0 0 3px #000,
+    inset 0 0 0 3px #253122,
     0 0 0 3px #fff;
   pointer-events: none;
 }
@@ -340,7 +340,7 @@ h3 {
 
 .proof {
   padding: clamp(48px, 6vw, 96px) var(--pad);
-  background: #ececec;
+  background: #edefe8;
 }
 .proof h2,
 .score h2 {
@@ -423,7 +423,7 @@ td:nth-child(2) {
   letter-spacing: -0.04em;
 }
 tbody tr {
-  border-top: 2px solid #000;
+  border-top: 2px solid #253122;
 }
 .notes {
   padding: clamp(48px, 6vw, 96px) var(--pad);

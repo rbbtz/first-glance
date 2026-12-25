@@ -371,7 +371,7 @@ function Tool() {
             </li>
           ))}
         </ol>
-        <p className="small">Red spots win the first second. Green spots come next. Percentages cover the area around each spot over three seconds.</p>
+        <p className="small">Coral spots win the first second. Blue spots come next. Percentages cover the area around each spot over three seconds.</p>
       </div>
     </section>
   );
@@ -429,10 +429,10 @@ function App() {
 
       <section className="proof">
         <div className="words">
-          <h2>Black is where it was right</h2>
+          <h2>Dark is where it was right</h2>
           <p>
-            I kept {proof.tested} designs out of training. Here the model's guess for the most-looked-at fifth of a design is red. The same fifth from real eye
-            tracking is green. Where they overlap, the colors make black.
+            I kept {proof.tested} designs out of training. Here the model's guess for the most-looked-at fifth of a design is coral. The same fifth from real
+            eye tracking is blue. Where they overlap, the map turns dark.
           </p>
         </div>
         {[0, 1, 2].map((r) => (

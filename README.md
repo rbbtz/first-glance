@@ -6,7 +6,7 @@
 
 [![Test and publish](https://github.com/rbbtz/first-glance/actions/workflows/deploy.yml/badge.svg)](https://github.com/rbbtz/first-glance/actions/workflows/deploy.yml)
 
-![A red and green eye chart that reads You read this before this, above a poster shown the way an eye takes it in](public/screenshot.png)
+![A coral and blue eye chart that reads You read this before this, above a poster shown the way an eye takes it in](public/screenshot.png)
 
 ## The problem
 
@@ -53,7 +53,9 @@ Research models report matches between 0.56 and 0.73 on the same dataset ([Hosse
 
 ## How the design works
 
-Opticians use an eye chart on a panel that is half red and half green. The headline is that chart: each line is smaller and gets read later. Red then stands for the first second and green for the first three. Where the model and real eyes overlap, the two colors make black.
+Opticians use an eye chart on a panel that is half red and half green. The headline borrows that chart in coral and blue: each line is smaller and gets read later. Coral then stands for the first second and blue for the first three. Where the model and real eyes overlap, the map turns dark.
+
+The colors come from one set in _A Dictionary of Color Combinations_, which Sanzo Wada began in the 1930s. Every project of mine uses the same set.
 
 ## How it works
 

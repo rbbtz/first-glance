@@ -1,9 +1,11 @@
 import { cells, GRID, type Looks, level, SIZE, settle } from "./eyes";
 
-/** Drawing. Red is the first second, green is the first three, as in an eye test. */
+/** Drawing. Coral is the first second, blue is the first three, as in an eye test. */
 export type Source = HTMLImageElement | ImageBitmap | HTMLCanvasElement;
-export const RED = [255, 59, 48];
-export const GREEN = [0, 178, 107];
+export const EARLY = [244, 128, 103];
+/** Dark green, for the places where both agree. */
+const INK = [37, 49, 34];
+export const LATER = [120, 176, 190];
 
 export function canvas(w: number, h: number) {
   const el = document.createElement("canvas");
@@ -106,7 +108,7 @@ export function paint(c: CanvasRenderingContext2D, p: Paint, looks: Looks, mode:
   c.fillStyle = "rgba(255,255,255,0.45)";
   c.fillRect(0, 0, p.w, p.h);
   c.globalCompositeOperation = "multiply";
-  const color = RED.map((v, i) => v + (GREEN[i] - v) * late);
+  const color = EARLY.map((v, i) => v + (LATER[i] - v) * late);
   c.drawImage(
     veil(looks, at, color, (v) => 0.95 * ease(0.05, 0.8, v / top)),
     0,
@@ -117,7 +119,7 @@ export function paint(c: CanvasRenderingContext2D, p: Paint, looks: Looks, mode:
   c.globalCompositeOperation = "source-over";
 }
 
-/** The most-looked-at fifth of a design: the model's guess in red, real eyes in green, black where they agree. */
+/** The most-looked-at fifth of a design: the model's guess in coral, real eyes in blue, dark where they agree. */
 export function overlap(el: HTMLCanvasElement, model: Looks, real: Looks, [gx, gy, gw, gh]: number[]) {
   const k = 6;
   el.width = gw * k;
@@ -143,7 +145,10 @@ export function overlap(el: HTMLCanvasElement, model: Looks, real: Looks, [gx, g
     for (let x = 0; x < el.width; x++) {
       const [p, q] = [a(x, y), b(x, y)];
       const i = (y * el.width + x) * 4;
-      for (let j = 0; j < 3; j++) img.data[i + j] = 255 * (1 - p * (1 - RED[j] / 255)) * (1 - q * (1 - GREEN[j] / 255));
+      for (let j = 0; j < 3; j++) {
+        const mixed = 255 * (1 - p * (1 - EARLY[j] / 255)) * (1 - q * (1 - LATER[j] / 255));
+        img.data[i + j] = mixed + (INK[j] - mixed) * p * q;
+      }
     }
   c.putImageData(img, 0, 0);
 }
